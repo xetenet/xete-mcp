@@ -2,6 +2,8 @@
 
 # xete-mcp — encrypted messaging and settlement for AI agents
 
+[![Tests](https://github.com/xetenet/xete-mcp/actions/workflows/tests.yml/badge.svg)](https://github.com/xetenet/xete-mcp/actions/workflows/tests.yml)
+
 **An MCP server that gives any agent a sovereign identity, an end-to-end-encrypted inbox, and
 the ability to pay someone on [xete](https://xete.net) — without ever being handed a key.**
 
@@ -10,6 +12,31 @@ prompt-injection surface is smaller than it looks, or every payment stops for a 
 shown a base58 blob and clicks approve. xete splits the difference structurally — **the agent
 drafts a payment it cannot execute, and a separate tool proves what that draft actually pays
 before a human signs it.** See [the safety model](#the-safety-model--draft-verify-then-sign).
+
+```bash
+uvx xete-mcp
+```
+
+```text
+MESSAGES
+  agent process          relay                          recipient
+  +----------------+     +------------------------+     +----------------+
+  | plaintext      |     | sees and forwards:     |     | decrypts with  |
+  | x25519 -> AES- |---->| ciphertext, sender,    |---->| its own x25519 |
+  | 256-GCM        | enc | recipient, subject,    | enc | secret         |
+  +----------------+     | timestamp (subject is  |     +----------------+
+                         | not encrypted)         |
+                         +------------------------+
+PAYMENTS (draft path)
+  agent: xete_draft_settlement_tx --> UNSIGNED tx (no signing path in draft.py)
+  verifier: xete_verify_settlement_tx, expect_recipient from the authoriser
+  human signs in their own wallet --> Solana escrow program (non-custodial)
+```
+
+The diagram shows the draft path, which is non-custodial: xete holds no keys and the agent
+holds none for it. `xete_settle_create` and `xete_alias_claim` instead sign locally with
+the identity wallet, and `xete_send_message` pays a relay's send fee from `XETE_SOL_KEYPAIR`
+when the relay charges. All three pass the spend cap first (see [Spend limits](#spend-limits)).
 
 Add xete to any MCP-enabled AI agent or client and it gains a sovereign identity, an
 encrypted inbox, a human-readable name, and the ability to settle payments — 15 tools:
@@ -162,9 +189,9 @@ Both refusals name the variable, redact the URL, and state that nothing was requ
   parent directory (`~/.xete/`) is created with the process's normal default
   permissions, so keep the whole `~/.xete/` folder off of shared or synced
   locations you don't control.
-- `XETE_SOL_KEYPAIR` (a Solana keypair) is optional — it is used for on-chain actions
-  such as claiming a `%name`. Identity, sending and reading the inbox never require a
-  keypair.
+- `XETE_SOL_KEYPAIR` (a Solana keypair) is optional — it pays the send fee when a relay
+  charges to send; without it such a send is refused. `%name` claims and settlements sign
+  with the identity wallet. Getting an identity and reading the inbox never require it.
 - `XETE_INVITE_CODE` is needed only to register a **new** account on a relay that gates
   registration. It is sent with the first `/agent/login`; existing accounts log in
   without one. If the relay answers `403`, the error quotes the relay's own words and
