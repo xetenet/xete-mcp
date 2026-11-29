@@ -246,7 +246,7 @@ Per the doubt-driven-review skill, one `benchmarks/BM-*.md` per real defect on a
 `BM-a-verdict-cheaper-than-the-one-you-hardened.md` (D6: hardening `dropped` to two sources while
 `st.err` reached the same flat failure in one poll). **Deliberately not staged** —
 `.gitignore:81` excludes `benchmarks/` with an explicit reason: BM files document live exploit
-paths and this repo is public. They are on disk at `/Users/johnhedrick/wt-int/benchmarks/`.
+paths and this repo is public. They are on disk at `wt-int/benchmarks/` in a local worktree.
 
 ---
 
