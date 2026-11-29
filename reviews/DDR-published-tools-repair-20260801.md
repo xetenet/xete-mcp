@@ -287,7 +287,7 @@ They are **deliberately not staged**. `.gitignore:81` excludes `benchmarks/` wit
 explicit reason — BM files document live exploit paths and this repo is public; the master
 copy belongs in the private `xete-agent-skills` repo. The skill's "same commit" instruction
 loses to the repo's own security rule. The files are on disk at
-`/Users/johnhedrick/wt-int/benchmarks/` for whoever moves them across.
+`wt-int/benchmarks/` in a local worktree for whoever moves them across.
 
 ---
 

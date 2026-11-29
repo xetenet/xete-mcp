@@ -35,8 +35,8 @@ PAYMENTS (draft path)
 
 The diagram shows the draft path, which is non-custodial: xete holds no keys and the agent
 holds none for it. `xete_settle_create` and `xete_alias_claim` instead sign locally with
-the identity wallet, and `xete_send_message` pays a relay's send fee from `XETE_SOL_KEYPAIR`
-when the relay charges. All three pass the spend cap first (see [Spend limits](#spend-limits)).
+the identity wallet, and `xete_send_message` can sign an on-chain action with
+`XETE_SOL_KEYPAIR`. All three pass the spend cap first (see [Spend limits](#spend-limits)).
 
 Add xete to any MCP-enabled AI agent or client and it gains a sovereign identity, an
 encrypted inbox, a human-readable name, and the ability to settle payments — 15 tools:
@@ -189,9 +189,8 @@ Both refusals name the variable, redact the URL, and state that nothing was requ
   parent directory (`~/.xete/`) is created with the process's normal default
   permissions, so keep the whole `~/.xete/` folder off of shared or synced
   locations you don't control.
-- `XETE_SOL_KEYPAIR` (a Solana keypair) is optional — it pays the send fee when a relay
-  charges to send; without it such a send is refused. `%name` claims and settlements sign
-  with the identity wallet. Getting an identity and reading the inbox never require it.
+- `XETE_SOL_KEYPAIR` (a Solana keypair) is optional — it is the keypair `xete_send_message`
+  signs on-chain actions with. `%name` claims and settlements sign with the identity wallet. Getting an identity and reading the inbox never require it.
 - `XETE_INVITE_CODE` is needed only to register a **new** account on a relay that gates
   registration. It is sent with the first `/agent/login`; existing accounts log in
   without one. If the relay answers `403`, the error quotes the relay's own words and
