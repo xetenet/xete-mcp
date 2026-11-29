@@ -736,7 +736,7 @@ def test_readme_does_not_claim_the_live_alias_endpoints_are_undeployed():
 # ═════════════════════════════════════════════════════════════════════════════════════
 # REPAIR ROUND — three fresh reviewers attacked the fixes above and demonstrated six
 # defects, four of them CREATED by the hardening. Each test below reproduces a
-# reviewer's runnable probe and fails on the code as it stood at 5b9c254.
+# reviewer's runnable probe and fails on the code as it stood at cf3c7b0.
 #
 #   [R1] a `#` or `?` in the password defeated the credentials refusal, redact_url and
 #        scrub simultaneously — see DELIMITED_PASSWORDS above, which is where it is fixed
@@ -906,7 +906,7 @@ def test_an_unreachable_endpoint_still_says_what_went_wrong(net, monkeypatch):
 # ── [F4] the "no third-party exception TEXT" rule had no test of its own ─────────────
 #
 # `safehttp._request` deliberately interpolates only `e.__class__.__name__`. Putting the
-# exception TEXT back in the form it had at f7d6ff6 —
+# exception TEXT back in the form it had at 6320875 —
 #     f"{safe} could not be reached ({e.__class__.__name__}: {scrub(e)[:200]})."
 # — leaves the whole suite green. The two tests above are the only ones aimed at this rule
 # and that form satisfies both: the class name is still there for the diagnostic test, and

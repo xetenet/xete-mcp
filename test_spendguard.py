@@ -1240,7 +1240,7 @@ class _ClaimHarness:
         self.ledger = ledger
         self.sim_debit = _RENT_AND_FEE
 
-    # max_price defaults to None -- "no opinion" -- NOT 0. Since 3a9177c those are
+    # max_price defaults to None -- "no opinion" -- NOT 0. Since 20f0849 those are
     # different: 0 means "this claim MUST BE FREE" and is a real ceiling, which would
     # refuse every priced claim in this file. This harness predates that fix.
     def run(self, tx_b64, *, price=0, name=_CLAIM_NAME, max_price=None) -> dict:

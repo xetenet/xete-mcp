@@ -128,7 +128,7 @@ adversarial subagent given the diff, the claim and the assumption list, with no 
 - **17 of 17 mutations go red**, one at a time, sources restored and verified byte-identical
   after each: 8 round-1 guards, 9 round-2 fixes. No mutation is accepted without asserting
   it applied — a mutation that silently no-ops produces a green run that reads like a pass.
-- Invariants: `spendguard.py` byte-identical to `ee81682`; 15 tools at runtime; no BOM on
+- Invariants: `spendguard.py` byte-identical to `2d39053`; 15 tools at runtime; no BOM on
   `server.json`.
 
 ## Benchmark doubt prompts with overlapping Paths

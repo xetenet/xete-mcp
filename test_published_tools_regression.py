@@ -125,7 +125,7 @@ def _client(tmp_path, ident: Identity, relay: FakeRelay) -> XeteClient:
 
 
 def _keystore_0114(path: Path, *, x_secret: bytes = OLD_X_SECRET) -> None:
-    """Exactly the shape `git show 4413c2c:src/xete_mcp/client.py`'s to_json wrote."""
+    """Exactly the shape `git show 75542ab:src/xete_mcp/client.py`'s to_json wrote."""
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps({
         "ed_seed": base64.b64encode(SEED).decode(),

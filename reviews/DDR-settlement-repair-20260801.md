@@ -10,20 +10,20 @@ writing this DDR**. It was recovered from the worktree by the integrating sessio
 committed here rather than discarded. That means:
 
 - The changes were **not** reviewed by the adversarial lens round (that round ran against the
-  *previous* tip, `dd03750`, and its confirmed findings are what this work was closing).
+  *previous* tip, `26850f1`, and its confirmed findings are what this work was closing).
 - This DDR is therefore written by the integrator, not by a fresh context. Under CLAUDE.md rule 5
   that is **not** sufficient to carry a SHIP verdict on its own.
 
 ## Claim
 
 The recovered work closes the settlement findings the three adversarial lenses confirmed against
-`dd03750`, without weakening any existing security property.
+`26850f1`, without weakening any existing security property.
 
 ## Assumptions
 
 | Assumption | Status |
 |---|---|
-| `spendguard.py` is untouched (its zero-diff across tracks is load-bearing) | **Verified** — blob `72e416a`, byte-identical to `ee81682` |
+| `spendguard.py` is untouched (its zero-diff across tracks is load-bearing) | **Verified** — blob `72e416a`, byte-identical to `2d39053` |
 | The AST tripwire still passes (gate present on every spending path, before any sign/submit) | **Verified** — 4/4 gate tests pass |
 | The new tests genuinely exercise the fixes | **Verified by count and content** — 39 new test functions, named for the confirmed findings (chain-not-draft verification, fail-closed on unreadable chain, foreign account at the PDA, two-endpoint agreement, confusable names) |
 | The suite is green | **Verified** — 188 passed vs 144 at the committed tip; +44 tests, zero failures |
@@ -37,8 +37,8 @@ The recovered work closes the settlement findings the three adversarial lenses c
 2. **(integrator)** Did the dying agent weaken a test to make something pass? — *Checked:* the
    diff to `test_settlement_robustness.py` is +688 lines and the pre-existing test count did not
    drop. No test was deleted or loosened. Not exhaustively line-audited.
-3. **(integrator)** Was the memo's "188 passed at `dd03750`" accurate? — *Refuted:* it was not.
-   `dd03750` alone is **144**. The memo measured the working tree including this uncommitted work
+3. **(integrator)** Was the memo's "188 passed at `26850f1`" accurate? — *Refuted:* it was not.
+   `26850f1` alone is **144**. The memo measured the working tree including this uncommitted work
    and attributed it to the commit. Recorded because it is exactly the kind of error that makes a
    report look verified when it is not.
 
@@ -69,12 +69,12 @@ This file listed one assumption as **NOT verified**: *each new test fails withou
 status now, stated precisely rather than conveniently:
 
 - **Discharged at the level that matters.** A dedicated test-integrity lens diffed every test file
-  against `cb1ccb4`, adjudicated each changed or deleted assertion, and mutation-tested the
+  against `47b3d43`, adjudicated each changed or deleted assertion, and mutation-tested the
   security core. It found **no weakened assertion and no deleted coverage** — the one removed test
   was a rename whose body is byte-identical, retitled because the old title asserted a thing that
   was disproved.
 - **What it found instead was three MISSING assertions**, all now closed with mutation-proven
-  tests (`7f7c5eb`): the encryption core had no negative test at all, `_migrate_keystore`'s
+  tests (`b54fdb7`): the encryption core had no negative test at all, `_migrate_keystore`'s
   never-overwrite-the-backup guarantee was unasserted, and two of three match conditions in the
   spend-rollback were unasserted.
 - **Not discharged:** the 39 recovered tests were *not* individually reverted one at a time. The

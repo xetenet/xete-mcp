@@ -5,7 +5,7 @@ Commit scope: `src/xete_mcp/kbkit_handoff.py` (new), `src/xete_mcp/server.py` (`
 include patterns anchored), `server.json`, `gemini-extension.json` (0.1.8), `README.md` (one
 paragraph), `test_kbkit_handoff.py` (new), `specs/SPEC-kbkit-handoff-20260922.md` (new).
 
-Branch `kbkit-handoff`, cut clean off `origin/main` (1687c90) in a separate worktree.
+Branch `kbkit-handoff`, cut clean off `origin/main` (465d490) in a separate worktree.
 
 ## Claim
 
@@ -67,7 +67,7 @@ message and exit code 2. Two new LOW findings:
 - Full suite on Linux (WSL Ubuntu), Python 3.10, 3.12 and 3.13, on the final code: 846 passed,
   9 skipped, 0 failed.
 - Full suite on Windows, Python 3.12: 849 passed; the two failures also fail on `origin/main`
-  there, checked on a clean checkout of 1687c90 (POSIX file modes, and the local hook check under
+  there, checked on a clean checkout of 465d490 (POSIX file modes, and the local hook check under
   Git for Windows); CI runs Ubuntu.
 - CI caught one defect after round 2: the drive-relative fix used the host's path rules, so the
   test's Windows case failed on a Linux runner. `find_uvx` now applies Windows path rules when

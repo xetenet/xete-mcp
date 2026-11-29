@@ -135,7 +135,7 @@ def test_the_allow_list_entries_are_all_still_reachable():
         f"removed rather than left as standing permissions: {dead}")
 
 
-# spendguard.py is FROZEN -- it must stay byte-identical to ee81682, because it is the
+# spendguard.py is FROZEN -- it must stay byte-identical to 2d39053, because it is the
 # money gate and any edit to it requires deliberate re-verification. Its module docstring
 # says "The amount charged for a message is quoted by the server being paid", which the
 # sweep below flags correctly. TWO STANDING RULES COLLIDE HERE and it is not this test's

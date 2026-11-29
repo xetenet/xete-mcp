@@ -89,7 +89,7 @@ re-verified here by writing the test first and watching six cases fail.
   collection or import error.
 - 12 tests written first; the six already-processed cases watched red before any source
   change, the six ordinary-rejection cases green throughout.
-- Invariants: `spendguard.py` byte-identical to `ee81682`; 15 tools at runtime.
+- Invariants: `spendguard.py` byte-identical to `2d39053`; 15 tools at runtime.
 
 ## Benchmark doubt prompts with overlapping Paths
 

@@ -135,7 +135,7 @@ by reading. Each was re-verified at this tree before any code moved.
   only thing distinguishing "composed both sanitisers" from "swapped one for the other".
 - Every finding driven to failure before its fix existed; every control asserts an honest
   input still passes.
-- Invariants: `spendguard.py` byte-identical to `ee81682`; 15 tools at runtime.
+- Invariants: `spendguard.py` byte-identical to `2d39053`; 15 tools at runtime.
 
 ## Benchmark doubt prompts with overlapping Paths
 

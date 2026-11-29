@@ -9,7 +9,7 @@ Commit scope:
 - `test_alias_read.py`, `test_alias_read_hardening.py`
 
 Input: six demonstrated defects from three independent adversarial reviewers against
-`fix2/alias-read @ 5b9c254`. Every one was reproduced here before being fixed. Four of the
+`fix2/alias-read @ cf3c7b0`. Every one was reproduced here before being fixed. Four of the
 six were CREATED by the previous round's hardening — the same shape as the round before it,
 which is the finding that matters most about this track.
 
@@ -48,7 +48,7 @@ Falsifiable, in the reviewers' own numbering:
 | # | Assumption | Status |
 |---|---|---|
 | A1 | `urlsplit` ends the authority at `?`/`#`, so `.username`/`.password` are None for a password containing either | **verified** — `urlsplit('https://svcuser:hunter2#SECRET@permit.test/')` → `netloc='svcuser:hunter2'`, `username=None`, `password=None`, `fragment='SECRET@permit.test/'` |
-| A2 | The base commit `86a32a0` did not print these strings, so each is a regression, not a pre-existing gap | **verified** — base used `str(detail)[:200]` (no crash) and read only `XETE_SOLANA_RPC` in `_chain_source` (no inherited token) |
+| A2 | The base commit `f7841a8` did not print these strings, so each is a regression, not a pre-existing gap | **verified** — base used `str(detail)[:200]` (no crash) and read only `XETE_SOLANA_RPC` in `_chain_source` (no inherited token) |
 | A3 | `sanitize_text` reaches non-string values in production, not just in a hostile lab | **verified** — `alias_chain.py:181` passes `error.message` straight from parsed JSON; a *legal* JSON-RPC error object has no required `message` member |
 | A4 | Dropping the path from `redact_url` does not destroy the diagnostic | **verified by reasoning + test** — `kind`, `status` and the tool name identify which endpoint; `scheme://host:port` identifies which server. `test_an_unreachable_endpoint_still_says_what_went_wrong` pins that the failure MODE survives |
 | A5 | The exception CLASS is enough diagnostic to replace the exception text | **verified** — `ConnectionError` / `Timeout` / `SSLError` / `InvalidURL` are the distinctions an operator acts on, and none contains caller-supplied bytes |
@@ -60,7 +60,7 @@ Falsifiable, in the reviewers' own numbering:
 
 ## Doubts raised
 
-### Fresh-context (three independent adversarial reviewers, on `5b9c254`)
+### Fresh-context (three independent adversarial reviewers, on `cf3c7b0`)
 The six findings above ARE the fresh-context doubt for this round, each with a runnable
 probe against loopback endpoints. They were not accepted on assertion: every one was
 re-reproduced locally before any code changed (transcript below, under Reconciliation).
@@ -82,7 +82,7 @@ defects the reviewers did not**, both of the same class as [R1]:
 
 Both are fixed and both have regression tests
 (`test_userinfo_written_another_way_is_still_refused_and_still_redacted`, which fails on
-`5b9c254`).
+`cf3c7b0`).
 
 ### Benchmarks whose `Paths` overlap this diff
 All four existing benchmarks match. Their doubt prompts, answered:
@@ -182,7 +182,7 @@ human to weigh rather than to override the rule: (a) the round's INPUT was three
 fresh-context adversarial reviews, all six findings reproduced locally before any change;
 (b) the self-attack was run against live loopback endpoints and did find two further
 defects; (c) 225 tests pass, and every one of the 22 new/changed test names fails on
-`5b9c254`. **Recommend a fresh-context reviewer be pointed at this diff before it merges to
+`cf3c7b0`. **Recommend a fresh-context reviewer be pointed at this diff before it merges to
 trunk** — this track has now regressed its own hardening twice, which is the strongest
 available argument that one more pair of eyes is cheap.
 
@@ -215,7 +215,7 @@ unprompted: a `.strip()` it had recommended turned out to be unnecessary, and it
 its own severity call after checking reachability. The finding was fixed at the ROOT — in
 `scrub` itself — and the reviewer re-verified that through its oracle run.
 
-**The prose-quarantine property — reviewed 2026-08-01 against `1c63da7`,** after the
+**The prose-quarantine property — reviewed 2026-08-01 against `b7975c7`,** after the
 reviewer answered NO when asked. Its reason for the "no" is worth preserving: it had read
 `test_primitives_hardening.py` that evening, but only because a hollow guard lived in it,
 and *"reading a test that pins someone else's fix is not reviewing the property — I am not
@@ -231,7 +231,7 @@ on `floor is not None` AND `isinstance(code, int)`.
 
 One LOW finding: `AliasChainError`'s "this client's own words, end to end" was not true —
 Cf characters passed `normalize_name` and reached three interpolations unsanitised. Fixed at
-`f67d706` at the guard rather than at the interpolations, which the reviewer confirmed is
+`4e5378f` at the guard rather than at the interpolations, which the reviewer confirmed is
 better than the fix it proposed, and re-verified 4/4.
 
 ### Status

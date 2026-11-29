@@ -133,7 +133,7 @@ Recorded rather than silently tolerated. None is introduced by this change; all 
    residual risk #5.*
 5. **`benchmarks/BM-*.md` not authored here.** The doubt-driven-review skill asks for a benchmark
    case per real defect fixed, but `benchmarks/` was deliberately untracked and gitignored by
-   commit 30292de because those files document live exploit paths in a public-facing repo; the
+   commit f4eb270 because those files document live exploit paths in a public-facing repo; the
    master copy lives in the private `xete-agent-skills` repo. Writing them here would either be
    ignored by git or re-introduce the leak. *Owner: whoever lands this in xete-agent-skills.*
 
@@ -183,7 +183,7 @@ closed with a red-before-green regression test.
   do-not-assume-you-were-not-paid guidance — triggered by one rate-limited balance read on the
   repo's own default RPC. Separately, `send_transaction` raising unwound past every handler and
   discarded a locally-known signature for a live transaction. *Reconciliation:* both fixed in
-  `550a3cf`; the signature is captured before submission and the live-boundary comment moved above
+  `809e7b7`; the signature is captured before submission and the live-boundary comment moved above
   the send. Claim 4 now holds on the exception paths too.
 - **D-ii. A5 (the inherited 81-byte escrow layout) — discharged.** The fresh lens attacked
   `status()` with 80/82/attacker-chosen bytes and could not get a field read out of an account
@@ -193,19 +193,19 @@ closed with a red-before-green regression test.
   Not merely a fallback: corroboration de-duplicated endpoints **by raw string**, so one host under
   two spellings — or one provider with two API keys — filled both slots and certified a payment to
   an attacker while printing "TWO independent endpoints that agree". And the rule was enforced on
-  the *advisory* tool but not the *spending* tools. *Reconciliation:* fixed in `4b6fea1` via
+  the *advisory* tool but not the *spending* tools. *Reconciliation:* fixed in `5bf4207` via
   `endpoint_identity()` keyed on `(scheme, host, port)`, applied at both sites, with
   `xete_settle_create` and `xete_draft_settlement_tx` bound to the corroborated resolver.
 - **D-iv. A6 (the rent figure) was right as a number and wrong as a meaning.** The arithmetic was
   correct; the claim that rent is charged *on top of* the amount was not — it comes *out of* it,
   making `amount` a floor, and a draft below that floor was certified "SAFE TO REVIEW AND SIGN".
-  *Reconciliation:* fixed in `0c59d4c`, one source of truth plus `validate_deposit_amount()` at
+  *Reconciliation:* fixed in `4bf951a`, one source of truth plus `validate_deposit_amount()` at
   both the builder and the top of `deposit()`.
 
 ### Residual, carried forward
 `xete_resolve` still answers from a single endpoint and warns rather than refuses, so the
 corroboration rule can be walked around with one extra tool call. The configuration half is fixed
-(`7f7c5eb`); the refuse-vs-warn policy is the owner's decision. See
+(`b54fdb7`); the refuse-vs-warn policy is the owner's decision. See
 `DDR-post-gate-integrator-20260801.md`.
 
 ## Verdict: SHIP
@@ -228,8 +228,8 @@ your own work under my name."* Nothing in this section is rounded up.
 
 ### What was independently reviewed
 
-**`settlement.py` — YES, thoroughly, across three commits** (`701fdca`, `a297e5d`,
-`7875152`). Seven credential-emission sites, the claim-confirmation logic, and every `_send`
+**`settlement.py` — YES, thoroughly, across three commits** (`215abca`, `c96bf70`,
+`2e7959d`). Seven credential-emission sites, the claim-confirmation logic, and every `_send`
 raise path. The reviewer then built its own behavioural oracle WITHOUT sight of this
 session's tests, keyed on a different canary literal, and ran it against this tree: 18/18
 green. It did not trust that green — it reverted each of the ten redactions one at a time,
@@ -241,12 +241,12 @@ That gap was reproduced here before being accepted, and the test it wrote is mer
 Two sessions independently derived a character-identical seven-site diff, including
 `redact_url(rpc_url) if rpc_url else '(unnamed)'` over the more obvious `or`.
 
-**`draft.py` — reviewed 2026-08-01 against `1c63da7`,** after the reviewer answered NO when
+**`draft.py` — reviewed 2026-08-01 against `b7975c7`,** after the reviewer answered NO when
 asked. It had never read the file; the only prior contact was pointing this session at
 `verify_draft` as a trap to check, which this session then checked — *its* work, not the
 reviewer's, and it said so. **Four findings, all reproduced by execution, all returning
 `ok=True, failures=none` from a verifier whose whole promise is refusal.** Root cause: the
-value-weighted checks are blind to zero-lamport instructions. Fixed at `8277b0c` with a
+value-weighted checks are blind to zero-lamport instructions. Fixed at `91f9b08` with a
 shape whitelist and a nonce-identity check, and re-verified — all four refused, honest
 control still passes.
 
