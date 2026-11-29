@@ -8,7 +8,7 @@ Commit scope:
 - `README.md`, `test_alias_read.py`, `test_alias_read_hardening.py` (new)
 
 Input: `~/FINDINGS-alias-read.md`, eight findings from an independent adversarial review
-of `fix/alias-read @ 86a32a0`, verdict **needs-work**. This DDR covers the fixes for all
+of `fix/alias-read @ f7841a8`, verdict **needs-work**. This DDR covers the fixes for all
 eight.
 
 ---
@@ -51,7 +51,7 @@ Against the eight findings, as falsifiable statements:
 | A3 | `requests` redacts userinfo in its own exception text | **INHERITED from the reviewer, NOT relied on.** `scrub()` is applied to every third-party exception string this package interpolates, so the claim does not need to be true. |
 | A4 | A registry `%name` cannot contain whitespace or control characters | **VERIFIED against this repo's own normaliser** (`alias_chain.normalize_name`), which is what every read path uses. NOT verified against the xete-alias program source — see residual R3. |
 | A5 | The permit server lower-cases names before lookup | **ASSUMED, and the fix removes the dependency.** Finding [6] is closed by making this client's behaviour correct under either answer, not by confirming the assumption. |
-| A6 | `spendguard.py` must have zero diff | **VERIFIED** — `git diff ee81682 -- src/xete_mcp/spendguard.py` is empty. |
+| A6 | `spendguard.py` must have zero diff | **VERIFIED** — `git diff 2d39053 -- src/xete_mcp/spendguard.py` is empty. |
 | A7 | Relocating three existing assertions is not weakening them | **ARGUED, see Doubt D1.** |
 | A8 | The 106-byte layout / PDA derivation from the base branch is correct | **INHERITED** from the prior track and its mainnet verification. Untouched by this change; no test here re-verifies it. |
 
@@ -188,7 +188,7 @@ sent nothing. No test constructs a `solders` transaction. The real `~/.xete/iden
 **D11 — "Benchmarks first — does any `benchmarks/BM-*.md` overlap this diff?"**
 
 **Reconciliation: none exist here, and the four new ones are deliberately NOT committed.**
-`benchmarks/` was untracked and gitignored by commit `30292de` ("security: untrack
+`benchmarks/` was untracked and gitignored by commit `f4eb270` ("security: untrack
 vulnerability corpus from public-facing repo") because BM files document exploit paths and
 this repo is public; the master corpus lives in the private `xete-agent-skills` repo. The
 DDR skill says to author a BM file in the same commit as a protected-path defect fix, which
@@ -266,7 +266,7 @@ deliberate non-regression guards on behaviour the fix must NOT change (the ordin
 
 Fresh-context subagent session, spawned by the orchestration script with the findings
 file and the branch, no prior conversation history from the session that wrote
-`fix/alias-read @ 86a32a0`. The code under review was written by a DIFFERENT session;
+`fix/alias-read @ f7841a8`. The code under review was written by a DIFFERENT session;
 the fixes in this commit were written by me. The doubts above are therefore a genuine
 fresh-context pass over the ORIGINAL work (D6 is where that pass corrected my own
 verification against the reviewer's), but D1–D5 and D7–D11 are a **self-review of my own
@@ -306,7 +306,7 @@ unprompted: a `.strip()` it had recommended turned out to be unnecessary, and it
 its own severity call after checking reachability. The finding was fixed at the ROOT — in
 `scrub` itself — and the reviewer re-verified that through its oracle run.
 
-**The prose-quarantine property — reviewed 2026-08-01 against `1c63da7`,** after the
+**The prose-quarantine property — reviewed 2026-08-01 against `b7975c7`,** after the
 reviewer answered NO when asked. Its reason for the "no" is worth preserving: it had read
 `test_primitives_hardening.py` that evening, but only because a hollow guard lived in it,
 and *"reading a test that pins someone else's fix is not reviewing the property — I am not
@@ -322,7 +322,7 @@ on `floor is not None` AND `isinstance(code, int)`.
 
 One LOW finding: `AliasChainError`'s "this client's own words, end to end" was not true —
 Cf characters passed `normalize_name` and reached three interpolations unsanitised. Fixed at
-`f67d706` at the guard rather than at the interpolations, which the reviewer confirmed is
+`4e5378f` at the guard rather than at the interpolations, which the reviewer confirmed is
 better than the fix it proposed, and re-verified 4/4.
 
 ### Status

@@ -24,7 +24,7 @@ Input: `~/GATE-FINDINGS.md` findings **G12** (medium), **G14** (low), **G20** (m
 draft/verify items; G20–G23 are the merge-resolution audit's.
 
 `src/xete_mcp/spendguard.py` was OFF LIMITS and is byte-for-byte unchanged —
-`git diff ee81682 -- src/xete_mcp/spendguard.py` is empty, re-verified after the last edit.
+`git diff 2d39053 -- src/xete_mcp/spendguard.py` is empty, re-verified after the last edit.
 G22 is closed entirely in `test_spendguard.py`; no production spendguard code was needed.
 
 No Solana transaction was built against a real cluster and none was submitted. The only network
@@ -127,7 +127,7 @@ the 14-character `...(truncated)` marker.*
 **D8 (fresh context) — C7's "removed assertions".** It reported two removed assertions in
 `test_settlement_robustness.py` (`d["recipient_wallet"] == str(ATTACKER.pubkey())` and its
 sibling) and concluded they were replaced by stronger ones. **Its analysis drifted onto the wrong
-baseline** — `git log -S` puts both lines in commit `4b6fea1`, the PREVIOUS stage's corroboration
+baseline** — `git log -S` puts both lines in commit `5bf4207`, the PREVIOUS stage's corroboration
 fix, and neither string appears anywhere in the diff it was given. So C7 is the one claim the
 fresh pass did not actually review, and I re-checked it mechanically myself (see C7 below).
 

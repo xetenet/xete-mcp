@@ -9,11 +9,11 @@ Commit scope:
 - `test_settlement_robustness.py` — 27 new tests; two fixtures recalibrated (see C7)
 
 Input: `~/GATE-FINDINGS.md` findings **G8, G9, G13, G15, G19**, from an adversarial money-path
-review of the settlement escrow lifecycle at integration tip `cb1ccb4`. Verdict on that lens:
+review of the settlement escrow lifecycle at integration tip `47b3d43`. Verdict on that lens:
 **needs-work**. All five are one bug wearing five hats.
 
 `src/xete_mcp/spendguard.py` was OFF LIMITS and is byte-for-byte unchanged —
-`git diff ee81682 -- src/xete_mcp/spendguard.py` is empty, re-verified after the last edit.
+`git diff 2d39053 -- src/xete_mcp/spendguard.py` is empty, re-verified after the last edit.
 No Solana transaction was built against a real cluster and none was submitted; every RPC in
 every test is a fake.
 
@@ -276,5 +276,5 @@ demonstrated RED on reverted code and GREEN after — twelve reverted-hunk scena
 rounds, plus the whole new file against pristine `HEAD`. A genuine fresh-context adversarial pass
 ran against this change, broke five of nine claims, and five of those six actionable breaks are
 closed with tests; the sixth is another stage's finding and is recorded as unresolved rather than
-absorbed. `spendguard.py` byte-identical to `ee81682`. No transaction was ever built against a
+absorbed. `spendguard.py` byte-identical to `2d39053`. No transaction was ever built against a
 real cluster and none was submitted.

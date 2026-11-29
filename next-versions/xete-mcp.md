@@ -105,7 +105,7 @@ explicitly, so the test is green about a path production never takes. Durable-no
 staleness is closed twice elsewhere, so the floor is zero. Delete the dead code or wire it —
 do not leave a green test standing over an unreachable branch.
 
-### `05cf0cf` narrowed one half of the spendguard seam scan
+### `2bef5be` narrowed one half of the spendguard seam scan
 
 The merge replaced `ast.walk(func)` with body-only scanning, so decorator expressions,
 argument defaults, kw_defaults and return annotations are scanned by NO scope — and those
@@ -140,7 +140,7 @@ to keep the remediation ("set XETE_SOL_KEYPAIR") intact.
 That asserts messaging has a price, which the copy directive forbids on any published
 surface, and the file ships in the wheel.
 
-It is ALSO under a standing freeze: byte-identical to `ee81682`, because it is the money
+It is ALSO under a standing freeze: byte-identical to `2d39053`, because it is the money
 gate and every edit demands deliberate re-verification. Editing a docstring does not change
 behaviour, but it does break the byte-identity invariant that several checks and DDRs
 assert, and "it was only a comment" is exactly how a frozen file stops being frozen.
@@ -148,7 +148,7 @@ assert, and "it was only a comment" is exactly how a frozen file stops being fro
 TWO STANDING RULES COLLIDE. Not resolved unilaterally in either direction. The options:
 
   (a) Edit the docstring and re-baseline the freeze to a new SHA, updating every check and
-      DDR that cites `ee81682`. Cheap, but it spends the invariant.
+      DDR that cites `2d39053`. Cheap, but it spends the invariant.
   (b) Leave it. Module docstrings do not reach an MCP tool picker; the exposure is
       doc-ingesting directories reading the published artifact.
   (c) Narrow the freeze to executable content rather than bytes — the largest change, and

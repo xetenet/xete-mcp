@@ -31,7 +31,7 @@ retries, which is a relay-side change and is not in this diff.
 ## Doubts raised
 
 Round 1 is a **fresh-context adversarial review by s1**, an independently-running session
-with its own clone and no shared history, delivered as findings F3/F4/F5 against `44ea473`.
+with its own clone and no shared history, delivered as findings F3/F4/F5 against `73fdb5a`.
 Every finding was re-verified at this HEAD by writing the test first and watching it fail;
 one did not reproduce, and that is recorded rather than quietly dropped.
 
@@ -99,7 +99,7 @@ one did not reproduce, and that is recorded rather than quietly dropped.
 - **773 tests pass** from a bare `pytest` (was 768).
 - **3 of 3 mutations red for the right reason**, sources restored byte-identical.
 - F3/F4/F5 each driven to failure before the fix existed.
-- Invariants: `spendguard.py` byte-identical to `ee81682`; 15 tools at runtime.
+- Invariants: `spendguard.py` byte-identical to `2d39053`; 15 tools at runtime.
 
 ## Benchmark doubt prompts with overlapping Paths
 

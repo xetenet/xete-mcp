@@ -99,7 +99,7 @@ bytes, not the local tree.
   PyPI's rendered 0.1.5 description before anything was edited — not from the local tree.
 - The concept sweep is proven to fire on all three strings that actually shipped.
 - No source-behaviour change: the diff is metadata, prose and two docstrings.
-- Invariants: `spendguard.py` byte-identical to `ee81682`; 15 tools at runtime.
+- Invariants: `spendguard.py` byte-identical to `2d39053`; 15 tools at runtime.
 
 ## Benchmark doubt prompts with overlapping Paths
 

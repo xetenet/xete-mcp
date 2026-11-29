@@ -20,7 +20,7 @@ reviewers under two different lenses, with the same control. G17/G11 and G18 are
 examined from two other sides.
 
 `src/xete_mcp/spendguard.py` was OFF LIMITS and is byte-for-byte unchanged —
-`git diff ee81682 -- src/xete_mcp/spendguard.py` is empty, re-verified after the last edit.
+`git diff 2d39053 -- src/xete_mcp/spendguard.py` is empty, re-verified after the last edit.
 No Solana transaction was built against a real cluster and none was submitted; every RPC in every
 test is a fake. Nothing was pushed; no remote touched.
 
@@ -285,5 +285,5 @@ launderable through an advisory read tool — is warned about in the answer and 
 by the refusal, and closing it properly means changing a read tool's contract under its own lens.
 
 Suite: **603 passed**, 0 failed. Every test asserting new behaviour verified red against HEAD
-(`550a3cf`) with the tests kept and the source reverted; the over-refusal guards and the control
-pass both ways by design. `spendguard.py` zero-diff against `ee81682`.
+(`809e7b7`) with the tests kept and the source reverted; the over-refusal guards and the control
+pass both ways by design. `spendguard.py` zero-diff against `2d39053`.

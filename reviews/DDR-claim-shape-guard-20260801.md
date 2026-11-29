@@ -162,13 +162,13 @@ attacks through a real socket: the derivation constant, the constant SMUGGLED in
 otherwise plausible challenge, whitespace-padded, homoglyph, newline-injected, 200KB, empty,
 binary, and arbitrary prose. A PASS required BOTH that the client raised AND that the
 hostile server captured nothing — a guard that "fails safe" by quietly signing something
-useless counts as a FAILURE. **9/9 at `701fdca` and again at `7875152`.**
+useless counts as a FAILURE. **9/9 at `215abca` and again at `2e7959d`.**
 
-**`txguard.py` claim-shape validation — reviewed 2026-08-01 against `1c63da7`,** after the
+**`txguard.py` claim-shape validation — reviewed 2026-08-01 against `b7975c7`,** after the
 reviewer answered NO when asked whether its earlier work covered this. Its earlier passes
 had looked at `txguard` only through the credential-leak lens, and it refused to let that
 stand in for a claim-shape review. One MEDIUM finding (a hostile RPC writing prose with
-newlines into the client's own refusal), fixed at `29919ca` and re-verified.
+newlines into the client's own refusal), fixed at `0afffc9` and re-verified.
 
 Confirmed NOT exploitable, by attempt rather than by reading: the unpinned-treasury attack
 (`treasury_pubkey` RAISES when the config read fails and simulation is required by default,

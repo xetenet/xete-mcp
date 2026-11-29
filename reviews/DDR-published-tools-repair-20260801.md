@@ -12,11 +12,11 @@ Commit scope:
 
 Input: `~/GATE-FINDINGS.md` findings **G1–G7**, from an independent regression review of
 the four already-published tools (`xete_my_identity`, `xete_lookup_agent`,
-`xete_send_message`, `xete_check_inbox`) diffing integration tip `cb1ccb4` against
-`origin/main 4413c2c` (v0.1.4). Verdict on the lens: **needs-work**.
+`xete_send_message`, `xete_check_inbox`) diffing integration tip `47b3d43` against
+`origin/main 75542ab` (v0.1.4). Verdict on the lens: **needs-work**.
 
 `src/xete_mcp/spendguard.py` was OFF LIMITS for this change and is byte-for-byte
-unchanged — `git diff ee81682 -- src/xete_mcp/spendguard.py` is empty, re-verified after
+unchanged — `git diff 2d39053 -- src/xete_mcp/spendguard.py` is empty, re-verified after
 the last edit.
 
 ---
@@ -249,7 +249,7 @@ other's partial writes.
 - **G2, second half** — "set the send floor from `LAMPORTS_PER_BLOB` rather than a 0.002
   SOL rent figure that PayHerd does not incur." The floor is
   `spendguard.DEFAULT_FLOOR_LAMPORTS`, applied inside `authorize`, in the one file this
-  change may not touch (its zero-diff against `ee81682` is load-bearing for the release).
+  change may not touch (its zero-diff against `2d39053` is load-bearing for the release).
   It is also not clearly wrong: PayHerd derives and writes a payment PDA
   (`payment.py:_derive_pda`), so it DOES incur account rent, which is exactly what the
   floor's docstring says it covers. Left for whoever owns `spendguard.py`.
@@ -308,7 +308,7 @@ loses to the repo's own security rule. The files are on disk at
 - **Downgrade to 0.1.4** reads the (now derived) `x_secret` and ignores
   `legacy_x_secrets`, so a downgraded install temporarily cannot read pre-upgrade mail.
   It is not lost — re-upgrading restores it, because 0.1.4 never rewrites an existing
-  keystore. Verified by the fresh-context pass against `git show 4413c2c:...`.
+  keystore. Verified by the fresh-context pass against `git show 75542ab:...`.
 
 ---
 
@@ -319,5 +319,5 @@ times and the one threaded test eight times for stability. Every new test was de
 RED on reverted code and GREEN after — **twelve** reverted-fix scenarios, all confirmed
 red, in a scratch copy of the tree. The excluded cross-language script
 `test_crypto_unification.py` still passes 14/14 unmodified. `spendguard.py` byte-identical
-to `ee81682`. No Solana transaction was built against a real cluster and none was
+to `2d39053`. No Solana transaction was built against a real cluster and none was
 submitted.

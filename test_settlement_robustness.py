@@ -1264,7 +1264,7 @@ def test_half_a_claim_ticket_says_plainly_that_nothing_was_verified(server_mod, 
 #
 # Three reviewers attacked the fixes above and DEMONSTRATED that [15], [17], [18] and
 # half of [16] were still open, plus three smaller defects. Every test below was run
-# against the code as it stood at dd03750 and fails there. Still offline.
+# against the code as it stood at 26850f1 and fails there. Still offline.
 # ══════════════════════════════════════════════════════════════════════════════════════
 
 

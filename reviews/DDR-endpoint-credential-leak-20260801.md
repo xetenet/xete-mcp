@@ -22,7 +22,7 @@ scope and unaddressed.
 
 | # | Assumption | Status |
 |---|---|---|
-| A1 | The previous fix (`701fdca`) closed the settlement credential leak | **FALSIFIED** — it closed the two-provider configuration and left the single-provider DEFAULT raw on every call. See doubt 1 |
+| A1 | The previous fix (`215abca`) closed the settlement credential leak | **FALSIFIED** — it closed the two-provider configuration and left the single-provider DEFAULT raw on every call. See doubt 1 |
 | A2 | The static guard in `test_primitives_hardening.py` was covering this | **FALSIFIED, and it was worse than absent** — see doubt 2 |
 | A3 | `scrub` strips credentials from arbitrary text, as its docstring says | **FALSIFIED** — no path pass, so it returned QuickNode credentials byte-for-byte. See doubt 3 |
 | A4 | Truncating an error to 300 characters bounds the exposure | **FALSIFIED** — `requests` puts the URL at roughly character 110 |
@@ -39,8 +39,8 @@ these findings by EXECUTING the code, not by reading it, and delivered them with
 DO NOT PUBLISH` on a build I believed was ready. Under CLAUDE.md rule 5 this is the pass
 that counts; my own round-2 checks are recorded separately and carry no independent weight.
 
-Every one of its findings was re-verified at THIS tree's HEAD (`a297e5d`, three commits
-past the `701fdca` it reviewed) before any code moved. Line numbers had shifted; every
+Every one of its findings was re-verified at THIS tree's HEAD (`c96bf70`, three commits
+past the `215abca` it reviewed) before any code moved. Line numbers had shifted; every
 defect was still present.
 
 1. **(s1, RELEASE BLOCKER — A1)** *The single-provider default leaks on every call.*
@@ -134,7 +134,7 @@ defect was still present.
   where the adjacent key sanitises the same value — it cannot forge ownership. (b)
   `blockhash_is_live` is never passed at its only call site; durable-nonce staleness is
   closed twice elsewhere, so the floor is zero. Both go to `next-versions/xete-mcp.md`.
-- **Open, accepted:** `05cf0cf` narrowed one half of the spendguard seam scan from
+- **Open, accepted:** `2bef5be` narrowed one half of the spendguard seam scan from
   `ast.walk(func)` to body-only, so decorator expressions and argument defaults are scanned
   by no scope. A widened rescan of real `src/` finds the identical 17 sites, so nothing is
   missed today; it is a detection gap, not a live hole.
@@ -148,7 +148,7 @@ defect was still present.
   wrong site is reported rather than counted.
 - **8 distinct leaks reproduced by execution before the fix**, including one on a
   `verified: true` SUCCESS return, then re-run green after.
-- Invariants: `spendguard.py` byte-identical to `ee81682` (0 diff lines); 15 tools at
+- Invariants: `spendguard.py` byte-identical to `2d39053` (0 diff lines); 15 tools at
   runtime.
 
 ## Benchmark doubt prompts with overlapping Paths

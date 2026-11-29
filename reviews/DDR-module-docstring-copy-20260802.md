@@ -56,7 +56,7 @@ tool picker.
 4. **(self — A5) TWO STANDING RULES COLLIDE, AND I DID NOT PICK ONE.** `spendguard.py`'s
    module docstring says *"The amount charged for a message is quoted by the server being
    paid"*. That is a violation on a published surface. The file is also under a standing
-   freeze — byte-identical to `ee81682` — because it is the money gate and every edit
+   freeze — byte-identical to `2d39053` — because it is the money gate and every edit
    demands deliberate re-verification.
    → **Escalated to `next-versions/xete-mcp.md` with three options costed, not resolved.**
    Editing a docstring changes no behaviour, but it spends the byte-identity invariant that
@@ -80,7 +80,7 @@ tool picker.
 - **838 tests pass** from a bare `pytest` (was 837).
 - The violation was verified in the **INSTALLED 0.1.6 package from PyPI**, not the local
   tree, before anything was edited.
-- `spendguard.py` byte-identical to `ee81682` (0 diff lines) — the freeze is intact, which
+- `spendguard.py` byte-identical to `2d39053` (0 diff lines) — the freeze is intact, which
   is the point of doubt 4.
 - 15 tools at runtime.
 
