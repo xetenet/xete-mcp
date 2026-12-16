@@ -55,13 +55,19 @@ def test_the_package_version_is_the_same_everywhere():
     assert len(set(versions.values())) == 1, f"manifests disagree on version: {versions}"
 
 
-def test_the_description_is_the_same_everywhere():
-    """This string is syndicated VERBATIM. Two channels rendering two different sentences for
-    one product is worse than either sentence being imperfect."""
+def test_the_registry_description_fits_the_published_schema():
+    """server.json description is capped at 100 characters by the 2025-12-11 registry schema.
+
+    The long operator summary stays in gemini-extension.json, glama.json, INSTALL.md,
+    and the MCPB manifest. Those are not the registry record mcp-publisher validates.
+    """
+    desc = _server_json()["description"]
+    assert 1 <= len(desc) <= 100, len(desc)
     gem = REPO / "gemini-extension.json"
-    if not gem.exists():
-        pytest.skip("no gemini-extension.json")
-    assert json.loads(gem.read_text(encoding="utf-8"))["description"] == _server_json()["description"]
+    if gem.exists():
+        long = json.loads(gem.read_text(encoding="utf-8"))["description"]
+        assert long != desc
+        assert len(long) > 100
 
 
 @pytest.mark.parametrize("name", ["server.json", "glama.json", "gemini-extension.json"])

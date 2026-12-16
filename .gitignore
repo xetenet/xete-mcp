@@ -12,6 +12,7 @@ env/
 # packaging / tools
 *.whl
 *.tar.gz
+*.mcpb
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/

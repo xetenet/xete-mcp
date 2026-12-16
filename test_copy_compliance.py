@@ -67,7 +67,7 @@ ALLOWED = [
 ]
 
 SURFACES = ["server.json", "README.md", "gemini-extension.json", "glama.json",
-            "pyproject.toml"]
+            "pyproject.toml", "INSTALL.md", "mcpb/manifest.json"]
 
 
 def _sentences(text: str):
