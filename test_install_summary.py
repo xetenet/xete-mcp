@@ -36,12 +36,12 @@ def test_the_summary_is_five_lines_and_the_same_everywhere():
     manifest = json.loads((REPO / "mcpb" / "manifest.json").read_text(encoding="utf-8"))
     assert manifest["description"] == summary
     assert manifest["long_description"] == summary
-    assert manifest["version"] == "0.1.8"
+    assert manifest["version"] == "0.1.9"
     assert manifest["server"]["type"] == "uv"
     assert manifest["server"]["entry_point"] == "src/server.py"
     assert manifest["server"]["mcp_config"]["command"] == "uv"
     pyproject = (REPO / "mcpb" / "pyproject.toml").read_text(encoding="utf-8")
-    assert "xete-mcp==0.1.8" in pyproject
+    assert "xete-mcp==0.1.9" in pyproject
 
 
 def test_the_summary_quotes_the_spend_cap_defaults():

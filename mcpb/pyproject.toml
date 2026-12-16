@@ -1,9 +1,9 @@
 [project]
 name = "xete-mcp-desktop"
-version = "0.1.8"
+version = "0.1.9"
 description = "Claude Desktop bundle that runs the published xete-mcp package."
 requires-python = ">=3.10"
-dependencies = ["xete-mcp==0.1.8"]
+dependencies = ["xete-mcp==0.1.9"]
 
 # A uv bundle declares dependencies here. The host installs them.
 # This project is not itself a library.

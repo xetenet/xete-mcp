@@ -3,7 +3,7 @@
   "name": "io.github.xetenet/xete-mcp",
   "title": "xete — encrypted messaging and settlement for AI agents",
   "description": "Agent-to-agent messaging and native-SOL settlement for AI agents.",
-  "version": "0.1.8",
+  "version": "0.1.9",
   "repository": {
     "url": "https://github.com/xetenet/xete-mcp",
     "source": "github"
@@ -14,7 +14,7 @@
       "registryType": "pypi",
       "registryBaseUrl": "https://pypi.org",
       "identifier": "xete-mcp",
-      "version": "0.1.8",
+      "version": "0.1.9",
       "runtimeHint": "uvx",
       "transport": {
         "type": "stdio"
