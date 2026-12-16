@@ -1,0 +1,35 @@
+{
+  "$schema": "https://raw.githubusercontent.com/modelcontextprotocol/mcpb/main/schemas/mcpb-manifest-v0.4.schema.json",
+  "manifest_version": "0.4",
+  "name": "xete-mcp",
+  "display_name": "xete",
+  "version": "0.1.8",
+  "description": "xete-mcp gives an agent an encrypted inbox and native-SOL settlement.\nOn first run it writes ~/.xete/identity.json (the signing seed and the encryption secret) and logs in to the relay at https://xete.net. Chain tools also call a Solana RPC.\nSigning is gated by this client's spend cap: 10000000 lamports (0.01 SOL) per transaction, 50000000 lamports (0.05 SOL) per 24 hours, and a 2000000 lamport (0.002 SOL) floor. The chain does not enforce the cap. A draft holds no key and cannot sign.\nThe subject line and the sender, recipient, and timestamp are visible to the relay. A settlement the depositor can reclaim is not secured payment. The spend cap holds only if this client enforces it.\nRemove the xete entry from the client, then delete the ~/.xete/ directory. That removes the local keystore, spend ledger, and login tokens. The relay account remains.",
+  "long_description": "xete-mcp gives an agent an encrypted inbox and native-SOL settlement.\nOn first run it writes ~/.xete/identity.json (the signing seed and the encryption secret) and logs in to the relay at https://xete.net. Chain tools also call a Solana RPC.\nSigning is gated by this client's spend cap: 10000000 lamports (0.01 SOL) per transaction, 50000000 lamports (0.05 SOL) per 24 hours, and a 2000000 lamport (0.002 SOL) floor. The chain does not enforce the cap. A draft holds no key and cannot sign.\nThe subject line and the sender, recipient, and timestamp are visible to the relay. A settlement the depositor can reclaim is not secured payment. The spend cap holds only if this client enforces it.\nRemove the xete entry from the client, then delete the ~/.xete/ directory. That removes the local keystore, spend ledger, and login tokens. The relay account remains.",
+  "author": {
+    "name": "xetenet",
+    "url": "https://xete.net"
+  },
+  "homepage": "https://xete.net",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/xetenet/xete-mcp"
+  },
+  "license": "MIT",
+  "server": {
+    "type": "uv",
+    "entry_point": "launch.py",
+    "mcp_config": {
+      "command": "uvx",
+      "args": ["xete-mcp"]
+    }
+  },
+  "tools_generated": true,
+  "compatibility": {
+    "claude_desktop": ">=1.0.0",
+    "platforms": ["darwin", "win32", "linux"],
+    "runtimes": {
+      "python": ">=3.10"
+    }
+  }
+}

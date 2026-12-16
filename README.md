@@ -159,6 +159,23 @@ pip install xete-mcp
 
 `uvx xete-mcp --kbkit` hands off to the setup of [kbkit](https://github.com/xetenet/kbkit), a separate tool that lays down a project record for AI coding sessions and indexes a folder for local search. It runs `uvx xete-kbkit setup` in your terminal and does not start the MCP server.
 
+## One-click install
+
+Paste this to the operator, then use one link in [INSTALL.md](INSTALL.md). The link opens that client's install approval.
+
+<!-- install-summary:start -->
+xete-mcp gives an agent an encrypted inbox and native-SOL settlement.
+On first run it writes ~/.xete/identity.json (the signing seed and the encryption secret) and logs in to the relay at https://xete.net. Chain tools also call a Solana RPC.
+Signing is gated by this client's spend cap: 10000000 lamports (0.01 SOL) per transaction, 50000000 lamports (0.05 SOL) per 24 hours, and a 2000000 lamport (0.002 SOL) floor. The chain does not enforce the cap. A draft holds no key and cannot sign.
+The subject line and the sender, recipient, and timestamp are visible to the relay. A settlement the depositor can reclaim is not secured payment. The spend cap holds only if this client enforces it.
+Remove the xete entry from the client, then delete the ~/.xete/ directory. That removes the local keystore, spend ledger, and login tokens. The relay account remains.
+<!-- install-summary:end -->
+
+[![Add to Cursor](https://img.shields.io/badge/Add%20to-Cursor-000000?style=flat-square)](https://cursor.com/install-mcp?name=xete&config=eyJjb21tYW5kIjoidXZ4IiwiYXJncyI6WyJ4ZXRlLW1jcCJdfQ%3D%3D)
+[![Install in VS Code](https://img.shields.io/badge/Install%20in-VS%20Code-0098FF?style=flat-square&logo=visualstudiocode&logoColor=white)](https://vscode.dev/redirect/mcp/install?name=xete&config=%7B%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22xete-mcp%22%5D%7D)
+
+Claude Code: `claude mcp add --transport stdio xete -- uvx xete-mcp`
+
 ## Configure (MCP client example)
 
 ```json

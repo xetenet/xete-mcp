@@ -39,8 +39,8 @@ Smithery: https://www.smithery.ai/servers?q=xete-mcp
 1. Claude Code's `claude mcp add` writes local config and prints a confirmation. Whether that CLI shows a yes/no dialog was not checked here, because the CLI was not run. John: confirm on a machine with Claude Code if a dialog is required.
 2. The `.mcpb` was not double-clicked in Claude Desktop. The manifest follows schema 0.4; packing is local and unpublished. John: install the built file once if Desktop should be signed off.
 ## Plan
-- [ ] Task 1 — this spec
-- [ ] Task 2 — summary text, manifests, INSTALL.md, README badges, mcpb manifest, build script, tests
+- [x] Task 1 — this spec
+- [x] Task 2 — summary text, manifests, INSTALL.md, README badges, mcpb manifest, build script, tests
 ## Verification per task — how each task is proven done (test name, manual check, or invariant)
 - Task 1: file exists.
 - Task 2: `test_install_summary.py` and `test_copy_compliance.py` and `test_manifest_consistency.py` pass. VS Code URL 302 and Smithery 404 were checked with HTTP headers, not a GUI.
