@@ -8,7 +8,7 @@ The diff changes MCP metadata and docs only. Tool names, argument names, default
 - A3. reclaim is depositor-only and remains available until claim closes the escrow. Verified in settlement.reclaim / settlement.claim.
 - A4. _verify_draft decodes tag 0 and checks unlock == 0, and does not decode tag 1. Verified in draft.py.
 - A5. spendguard.authorize runs in this process; draft_deposit does not call it and does not sign. Verified in spendguard.py, payment.pay_herd, settlement.deposit, xete_draft_settlement_tx.
-- A6. xete_lookup_agent calls lookup_encryption_key (GET /keys/{argument}), not resolve_recipient. send_multi still may resolve a %alias. Verified in server.py and client.py.
+- A6. xete_lookup_agent calls lookup_encryption_key (GET /keys/{argument}), not resolve_recipient. send_multi still may resolve a %alias, and xete_send_message's Use when line says so. Verified in server.py and client.resolve_recipient.
 - A7. Read-tool descriptions do not call a one-endpoint owner read two-endpoint corroboration. Verified in the new docstrings.
 - A8. Annotations do not contradict the descriptions. Verified against the hint table in test_tool_definitions.py.
 - A9. No tool docstring sentence pairs a price word with send/message/relay except the allow-listed "not a message fee". Verified by test_copy_compliance.py.

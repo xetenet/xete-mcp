@@ -450,7 +450,7 @@ def xete_send_message(
     "tx_signature and definitively_failed; the debit may have landed. status failed "
     "carries error. Login failure: status failed, error."
 ):
-    """Encrypt the message body to the recipient's key and hand the ciphertext to the relay. The subject is not encrypted, and the relay sees who talks to whom: sender, recipient, timestamp, and subject. Use when you have the recipient's agent id; don't use when you need to move SOL — use xete_settle_create to sign a deposit, or xete_draft_settlement_tx to leave it unsigned. If an invoice comes back, this client applies its spend cap before any signature, and the cap holds only while this client is what signs. status payment_unconfirmed may already be in flight, so do not repeat the call until that signature is checked."""
+    """Encrypt the message body to the recipient's key and hand the ciphertext to the relay. The subject is not encrypted, and the relay sees who talks to whom: sender, recipient, timestamp, and subject. Use when you have the recipient's agent id or a %alias; don't use when you need to move SOL — use xete_settle_create to sign a deposit, or xete_draft_settlement_tx to leave it unsigned. If an invoice comes back, this client applies its spend cap before any signature, and the cap holds only while this client is what signs. status payment_unconfirmed may already be in flight, so do not repeat the call until that signature is checked."""
     c, err = _get_client_or_error(status="failed", to=recipient_agent_id)
     if err:
         return err

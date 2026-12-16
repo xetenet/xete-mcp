@@ -39,6 +39,7 @@ REQUIRED_PHRASES = {
         "subject is not encrypted",
         "relay sees who talks to whom",
         "cap holds only while this client is what signs",
+        "or a %alias",
     ),
     "xete_check_inbox": ("subject was never encrypted",),
     "xete_lookup_agent": ("xete_alias_resolve",),
