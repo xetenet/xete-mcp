@@ -34,7 +34,8 @@ Smithery: https://www.smithery.ai/servers?q=xete-mcp
 1. The five lines name the spend-cap integers from `spendguard.py` (`10000000`, `50000000`, `2000000`) and the 24-hour window (`86400` seconds).
 2. No install link contains a key, a wallet path, or an RPC credential.
 3. `uvx xete-mcp` is the command every client config runs. No second process is introduced.
-4. `server.json` and `gemini-extension.json` descriptions stay equal. Version stays `0.1.8`.
+4. `server.json` description is 1–100 characters (registry schema 2025-12-11). The five-line summary stays in `gemini-extension.json`, `glama.json`, `INSTALL.md`, `README.md`, and the MCPB manifest. Version stays `0.1.8`.
+5. The MCPB is `server.type` `uv` with a `pyproject.toml` that depends on `xete-mcp==0.1.8`. The host command is `uv run`, matching the MCPB uv example. The other install links still run `uvx xete-mcp`.
 ## Open questions — anything unresolved, each assigned to a person
 1. Claude Code's `claude mcp add` writes local config and prints a confirmation. Whether that CLI shows a yes/no dialog was not checked here, because the CLI was not run. John: confirm on a machine with Claude Code if a dialog is required.
 2. The `.mcpb` was not double-clicked in Claude Desktop. The manifest follows schema 0.4; packing is local and unpublished. John: install the built file once if Desktop should be signed off.

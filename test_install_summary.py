@@ -28,13 +28,20 @@ def test_the_summary_is_five_lines_and_the_same_everywhere():
     lines = summary.split("\n")
     assert len(lines) == 5
     assert _summary(REPO / "README.md") == summary
-    for name in ("server.json", "gemini-extension.json", "glama.json"):
+    for name in ("gemini-extension.json", "glama.json"):
         assert json.loads((REPO / name).read_text(encoding="utf-8"))["description"] == summary
+    registry = json.loads((REPO / "server.json").read_text(encoding="utf-8"))["description"]
+    assert registry != summary
+    assert 1 <= len(registry) <= 100
     manifest = json.loads((REPO / "mcpb" / "manifest.json").read_text(encoding="utf-8"))
     assert manifest["description"] == summary
     assert manifest["long_description"] == summary
     assert manifest["version"] == "0.1.8"
-    assert manifest["server"]["mcp_config"] == {"command": "uvx", "args": ["xete-mcp"]}
+    assert manifest["server"]["type"] == "uv"
+    assert manifest["server"]["entry_point"] == "src/server.py"
+    assert manifest["server"]["mcp_config"]["command"] == "uv"
+    pyproject = (REPO / "mcpb" / "pyproject.toml").read_text(encoding="utf-8")
+    assert "xete-mcp==0.1.8" in pyproject
 
 
 def test_the_summary_quotes_the_spend_cap_defaults():

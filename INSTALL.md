@@ -40,7 +40,7 @@ That is the documented stdio add (`code.claude.com/docs/en/mcp`). It writes the 
 
 ## Claude Desktop
 
-`mcpb/manifest.json` is a schema 0.4 bundle manifest. `long_description` is the five lines above. `scripts/build_mcpb.sh` packs a `.mcpb` under `dist/` and does not upload it. Double-clicking that file is Claude Desktop's install screen. `uv` must be on the machine, because the bundle launches `uvx xete-mcp`.
+`mcpb/manifest.json` is a schema 0.4 bundle with `server.type` `uv`. `long_description` is the five lines above. The bundle's `pyproject.toml` depends on the published `xete-mcp` package, and the host runs `uv run` on `src/server.py`. `scripts/build_mcpb.sh` packs a `.mcpb` under `dist/` and does not upload it. Double-clicking that file is Claude Desktop's install screen.
 
 ## Glama
 

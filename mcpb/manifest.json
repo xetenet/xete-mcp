@@ -18,10 +18,10 @@
   "license": "MIT",
   "server": {
     "type": "uv",
-    "entry_point": "launch.py",
+    "entry_point": "src/server.py",
     "mcp_config": {
-      "command": "uvx",
-      "args": ["xete-mcp"]
+      "command": "uv",
+      "args": ["run", "--directory", "${__dirname}", "src/server.py"]
     }
   },
   "tools_generated": true,
