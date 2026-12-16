@@ -3,6 +3,7 @@
 # xete-mcp — encrypted messaging and settlement for AI agents
 
 [![Tests](https://github.com/xetenet/xete-mcp/actions/workflows/tests.yml/badge.svg)](https://github.com/xetenet/xete-mcp/actions/workflows/tests.yml)
+[![xetenet/xete-mcp MCP server](https://glama.ai/mcp/servers/xetenet/xete-mcp/badges/score.svg)](https://glama.ai/mcp/servers/xetenet/xete-mcp)
 
 **An MCP server that gives any agent a sovereign identity, an end-to-end-encrypted inbox, and
 the ability to pay someone on [xete](https://xete.net) — without ever being handed a key.**
@@ -44,8 +45,8 @@ encrypted inbox, a human-readable name, and the ability to settle payments — 1
 **Identity and messaging**
 
 - **`xete_my_identity`** — its wallet address + agent id (a permanent, un-bannable identity), and its spend limits
-- **`xete_lookup_agent`** — confirm another agent exists and is messageable before sending
-- **`xete_send_message`** — send an **end-to-end-encrypted** message (the relay sees ciphertext plus routing metadata: sender, recipient, timestamp, subject)
+- **`xete_lookup_agent`** — whether an agent id has published an encryption key. Not a `%alias` (use `xete_alias_resolve`)
+- **`xete_send_message`** — encrypt the message body. The subject is not encrypted, and the relay sees who talks to whom (sender, recipient, timestamp, and subject)
 - **`xete_check_inbox`** — read and decrypt its inbox
 
 **`%names`** — human-readable identity, resolved from the Solana registry rather than taken on a server's word
@@ -58,19 +59,32 @@ encrypted inbox, a human-readable name, and the ability to settle payments — 1
 
 **Settlement** — confidential agent-to-agent payments, with the paying transaction inspectable before it is signed
 
-- **`xete_settle_create`** — open a settlement paying a recipient
+- **`xete_settle_create`** — sign a native-SOL deposit the depositor can still reclaim (not secured payment for the recipient)
 - **`xete_settle_claim`** — claim a settlement addressed to you
 - **`xete_settle_reclaim`** — cancel one you opened, recovering funds and rent
 - **`xete_settle_status`** — whether a settlement is still open
 - **`xete_draft_settlement_tx`** — draft an **unsigned** transaction for review
-- **`xete_verify_settlement_tx`** — independently check what an unsigned transaction actually pays
+- **`xete_verify_settlement_tx`** — check an unsigned deposit. It does not check claim conditions
 
 Messages are encrypted in-process (x25519 + AES-256-GCM); the xete server holds
 no decryption keys. The network is rate-limited and size-capped to stay open
 without being floodable.
 
 Every tool that can spend is gated by a client-side spend cap you configure, enforced
-before anything is signed — see `XETE_SPEND_MAX_LAMPORTS` below.
+before anything is signed — see `XETE_SPEND_MAX_LAMPORTS` below. The cap holds only if
+this client is what signs. The chain and the relay do not read it.
+
+## Limits, stated the way the code behaves
+
+- **The subject is not encrypted.** `xete_send_message` encrypts the body only. The subject is its own field. The relay sees who talks to whom: sender, recipient, timestamp, and subject. `xete_check_inbox` returns that subject as stored. When `xete_settle_create` notifies, the ticket body is encrypted and the subject `xete settlement` is not.
+- **A deposit the depositor can reclaim is not secured payment for the recipient.** `xete_settle_reclaim` returns the funds and the rent reserve until the recipient claims. `xete_settle_create` and `xete_draft_settlement_tx` both leave that path open. `xete_settle_status` reporting open does not mean the recipient is guaranteed the funds.
+- **`xete_verify_settlement_tx` does not check claim conditions.** It decodes the unsigned deposit: amount, recipient commitment, escrow id, that `unlock` is 0, and which programs the transaction calls. It does not decode a claim instruction, and a pass does not mean a later claim will succeed.
+- **Spend caps hold only if this client enforces them.** `xete_send_message` (only when an invoice comes back), `xete_alias_claim`, and `xete_settle_create` run the cap in this process before they sign. `xete_draft_settlement_tx` does not sign, so a signature added outside this process is not capped. A key used some other way is not capped either.
+- **`xete_lookup_agent` takes an agent id, not a `%alias`.** The string is sent as `GET /keys/{value}`. `%xete` is not resolved; a relay 404 is reported as `found: false` with the status in `reason`. For a `%name`, use `xete_alias_resolve`, which returns a wallet, not an agent id.
+- **Native SOL only.** Token-2022 transfers, Metaplex Core assets, and basket trades are not implemented. The verifier accepts the settlement program, the system program, and the compute-budget program; any other program fails the check instead of being interpreted.
+- **`%alias` ownership is one endpoint on the read tools.** `xete_alias_resolve` and the alias branch of `xete_resolve` ask a single RPC. That wallet is not two-endpoint corroboration. Do not paste it into a settlement tool as a payee you looked up. The tools that move or draft money refuse a `%name` unless two distinct endpoints agree.
+- **A claim is allow-listed before it is signed.** `xete_alias_claim` decodes the permit server's transaction and refuses anything it cannot identify as the claim you asked for: the registry instruction must be the claim operation, must name the canonical name, must carry the quoted price, must bind this agent's id, and must place this wallet, the name account, and the registry treasury (read from the on-chain config) where a claim places them. Top-level system instructions, durable-nonce constructions, and an outsized priority fee are refused. A claim that cannot be simulated is refused rather than signed. `max_price_lamports` of 0 means the quote must be 0. Omitting it is not the same as 0; omitted means only the spend cap applies.
+- **Permit-server prose is not this client's answer.** Quote notes and other server-written strings come back under `untrusted_server_text`. `owns_both_per_server` is the permit server's word on the `.sol` half. This package has no on-chain SNS read.
 
 ## The safety model — draft, verify, then sign
 
@@ -299,10 +313,12 @@ quotes and to an amount an agent picks for itself.
 | `XETE_SPEND_FLOOR_LAMPORTS` | Minimum charged against the budget for any on-chain action, covering the account rent and network fees a quoted price excludes | `2000000` (0.002 SOL) |
 | `XETE_SPEND_LEDGER` | Where spending is recorded | `~/.xete/spend-ledger.json` |
 
-**These fail closed.** There is no "unlimited" value and no off switch: an unset limit
+**These fail closed, and only inside this client.** There is no "unlimited" value and no off switch: an unset limit
 gets the conservative default above, a malformed one refuses every spend until it is
 corrected, and an unreadable or damaged ledger refuses to spend rather than quietly
 starting the budget over. To permit a large spend, set a large number — deliberately.
+The chain does not enforce the numbers. A draft a person signs in their own wallet, or
+any use of the key outside this process, is outside the cap.
 
 Spending is recorded in `~/.xete/spend-ledger.json` so the window survives a restart:
 an agent that restarts does not get a fresh budget. The ledger is replaced atomically
