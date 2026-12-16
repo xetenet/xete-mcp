@@ -71,19 +71,30 @@ Parameter bounds are described, not enforced by JSON Schema `minimum`/`maximum`,
 4. No description says a `%alias` owner read is two-endpoint corroboration, or that Token-2022, Metaplex Core, or basket trades are settled or verified.
 5. `xete_alias_resolve` stays a single-endpoint read. `xete_settle_create`, `xete_draft_settlement_tx`, and `xete_verify_settlement_tx` still refuse a `%name` that two endpoints do not agree on.
 
+## Add-ons (same branch) — honest limits, verified against the code
+
+These sentences are required in the tool description where the tool actually does the thing, and in the README.
+
+1. Subject and parties. `encrypt()` is called with the message body only (`client.send_multi`). `subject` is a separate JSON field, sent only when non-empty. The POST also carries `recipients[].to` and `timestamp`, on an authenticated request, so the relay sees sender, recipient, timestamp, and subject.
+2. Reclaim. `settlement.reclaim` is depositor-only and spends no claim ticket. Until `claim` closes the escrow, the depositor can take the funds back. A deposit is not secured payment for the recipient.
+3. Verifier vs claim. `draft._verify_draft` decodes the deposit (tag 0), including `unlock == 0`. It does not decode a claim instruction (tag 1) and does not prove a later claim succeeds. Say that it does not check claim conditions, and do not hide the unlock check.
+4. Spend caps. `spendguard.authorize` runs in this process before `xete_send_message` (invoice path), `xete_alias_claim`, and `xete_settle_create` sign. Nothing on chain reads `XETE_SPEND_*`. `xete_draft_settlement_tx` does not sign, so the cap does not cover a signature added outside this client.
+5. Lookup. `xete_lookup_agent` calls `lookup_encryption_key`, which GETs `/keys/{argument}` and does not call `resolve_recipient`. The parameter name stays `agent_id_or_alias`. The description must say it is an agent id, not a %alias, and point at `xete_alias_resolve`. A relay 404 is reported as `found: false` with the status in `reason`, not as an HTTP status to the MCP client.
+
 ## Open questions — anything unresolved, each assigned to a person
 
 1. `xete_lookup_agent` and `xete_check_inbox` call `_get_client()`, which can create `identity.json` and POST the encryption key. Marked `readOnlyHint=false` for that write, even though the lookup and the inbox GET do not themselves send or sign. John: say if those two should be `readOnlyHint=true` with the bootstrap write disclosed only on `xete_my_identity`.
 2. FastMCP names the string return property `result`. Replacing it with a structured object would change `call_tool` validation. Left as a documented JSON shape on `result.description`. John: accept this, or schedule a later change that returns dicts and updates every `json.loads` caller.
 
 ## Plan
-- [ ] Task 1 — land this spec
-- [ ] Task 2 — messaging tool definitions (`xete_my_identity`, `xete_lookup_agent`, `xete_send_message`, `xete_check_inbox`)
-- [ ] Task 3 — alias and `xete_resolve` definitions
-- [ ] Task 4 — settlement definitions, including the native-SOL limitation
-- [ ] Task 5 — README section for the prose removed from the docstrings; `examples/first_call.py`
-- [ ] Task 6 — `test_tool_definitions.py` for annotations, parameter descriptions, and return-shape text
-- [ ] Task 7 — DDR with a fresh-context pass before the protected-path commits
+- [x] Task 1 — land this spec
+- [x] Task 2 — messaging tool definitions (`xete_my_identity`, `xete_lookup_agent`, `xete_send_message`, `xete_check_inbox`)
+- [x] Task 3 — alias and `xete_resolve` definitions
+- [x] Task 4 — settlement definitions, including the native-SOL limitation
+- [x] Task 5 — README section for the prose removed from the docstrings; `examples/first_call.py`
+- [x] Task 6 — `test_tool_definitions.py` for annotations, parameter descriptions, and return-shape text
+- [x] Task 7 — DDR with a fresh-context pass before the protected-path commits
+- [x] Task 8 — honest limits (subject, reclaim, claim conditions, client-only spend cap) and lookup is an agent id; Glama badge. Verified against `send_multi`, `reclaim`, `_verify_draft`, `spendguard.authorize`, and `lookup_encryption_key` before the sentences were written.
 
 ## Verification per task — how each task is proven done (test name, manual check, or invariant)
 
