@@ -5,8 +5,8 @@ Paste the five lines below to the operator. Then use one link. The link opens th
 <!-- install-summary:start -->
 xete-mcp gives an agent an encrypted inbox and native-SOL settlement.
 On first run it writes ~/.xete/identity.json (the signing seed and the encryption secret) and logs in to the relay at https://xete.net. Chain tools also call a Solana RPC.
-Signing is gated by this client's spend cap: 10000000 lamports (0.01 SOL) per transaction, 50000000 lamports (0.05 SOL) per 24 hours, and a 2000000 lamport (0.002 SOL) floor. The chain does not enforce the cap. A draft holds no key and cannot sign.
-The subject line and the sender, recipient, and timestamp are visible to the relay. A settlement the depositor can reclaim is not secured payment. The spend cap holds only if this client enforces it.
+This client enforces a spend cap before it signs: 10000000 lamports (0.01 SOL) per transaction, 50000000 lamports (0.05 SOL) per 24 hours, and a 2000000 lamport (0.002 SOL) floor. A draft holds no key.
+The subject is plaintext by default. Sender and recipient are the agent ids of keypair identities. Deposits are reclaimable by the depositor until the recipient claims. This client enforces its spend cap.
 Remove the xete entry from the client, then delete the ~/.xete/ directory. That removes the local keystore, spend ledger, and login tokens. The relay account remains.
 <!-- install-summary:end -->
 
