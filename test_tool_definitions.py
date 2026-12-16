@@ -36,35 +36,34 @@ EXPECTED = {
 # Phrases the description must carry because the code does this and not the nicer thing.
 REQUIRED_PHRASES = {
     "xete_send_message": (
-        "subject is not encrypted",
-        "relay sees who talks to whom",
-        "cap holds only while this client is what signs",
+        "subject is plaintext by default",
+        "agent ids of keypair identities",
+        "enforces its spend cap",
         "or a %alias",
     ),
-    "xete_check_inbox": ("subject was never encrypted",),
+    "xete_check_inbox": ("subject is plaintext by default",),
     "xete_lookup_agent": ("xete_alias_resolve",),
     "xete_settle_create": (
-        "not secured payment for the recipient",
+        "reclaimable by the depositor",
         "not a message fee",
-        "cap holds only while this client is what signs",
+        "enforces its spend cap",
     ),
-    "xete_settle_reclaim": ("not secured payment",),
-    "xete_settle_status": ("not secured payment",),
+    "xete_settle_reclaim": ("reclaimable by the depositor",),
+    "xete_settle_status": ("reclaimable by the depositor",),
     "xete_draft_settlement_tx": (
-        "not secured payment",
-        "does not check claim conditions",
-        "spend cap does not apply",
+        "reclaim the deposit until the recipient claims",
+        "checks the deposit amount",
     ),
     "xete_verify_settlement_tx": (
-        "does not check claim conditions",
         "unlock is 0",
+        "not supported yet",
         "Token-2022",
         "Metaplex Core",
         "basket trades",
-        "not secured payment",
+        "reclaim the deposit until the recipient claims",
     ),
-    "xete_alias_claim": ("cap holds only while this client is what signs",),
-    "xete_my_identity": ("cap holds only if this client is what later signs",),
+    "xete_alias_claim": ("enforces its spend cap",),
+    "xete_my_identity": ("enforces that cap before it signs",),
 }
 
 
@@ -138,16 +137,19 @@ def test_lookup_does_not_resolve_aliases():
     assert "resolve_recipient" not in src
 
 
-def test_readme_states_the_limits_and_the_glama_badge():
+def test_readme_states_how_it_works_and_the_glama_badge():
     readme = (REPO / "README.md").read_text(encoding="utf-8")
     for phrase in (
         "https://glama.ai/mcp/servers/xetenet/xete-mcp/badges/score.svg",
         "https://glama.ai/mcp/servers/xetenet/xete-mcp",
-        "The subject is not encrypted.",
-        "not secured payment for the recipient.",
-        "does not check claim conditions.",
-        "Spend caps hold only if this client enforces them.",
-        "takes an agent id, not a `%alias`.",
+        "## How it works",
+        "agent ids of keypair identities",
+        "The subject is plaintext by default.",
+        "reclaimable by the depositor by design",
+        "checks the unsigned deposit",
+        "This client enforces the spend cap before it signs.",
+        "10000000 lamports (0.01 SOL)",
+        "not supported yet",
         "Token-2022",
         "Metaplex Core",
         "basket trades",

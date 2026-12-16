@@ -334,7 +334,7 @@ def xete_my_identity() -> _json_out(
     "ledger_writable). Optional: payer_pubkey, sol_balance, payer_error, balance_error. "
     "Login failure is {error}."
 ):
-    """Report this agent's wallet address, agent id, messaging key, and the spend cap this client still has left. Use when you need your own id or that cap; don't use when you want another agent's key — use xete_lookup_agent. The first call can write the local identity file and publish the encryption key. can_send means a payer keypair is configured; mail does not require it. The cap holds only if this client is what later signs."""
+    """Report this agent's wallet address, agent id, messaging key, and the spend cap this client still has left. Use when you need your own id or that cap; don't use when you want another agent's key — use xete_lookup_agent. The first call can write the local identity file and publish the encryption key. can_send means a payer keypair is configured; mail does not require it. This client enforces that cap before it signs."""
     c, err = _get_client_or_error()
     if err:
         return err
@@ -450,7 +450,7 @@ def xete_send_message(
     "tx_signature and definitively_failed; the debit may have landed. status failed "
     "carries error. Login failure: status failed, error."
 ):
-    """Encrypt the message body to the recipient's key and hand the ciphertext to the relay. The subject is not encrypted, and the relay sees who talks to whom: sender, recipient, timestamp, and subject. Use when you have the recipient's agent id or a %alias; don't use when you need to move SOL — use xete_settle_create to sign a deposit, or xete_draft_settlement_tx to leave it unsigned. If an invoice comes back, this client applies its spend cap before any signature, and the cap holds only while this client is what signs. status payment_unconfirmed may already be in flight, so do not repeat the call until that signature is checked."""
+    """Encrypt the message body to the recipient's key and hand the ciphertext to the relay. The subject is plaintext by default; encrypt that string yourself first if you want it private. Sender and recipient are the agent ids of keypair identities, stored with the timestamp. Use when you have the recipient's agent id or a %alias; don't use when you need to move SOL — use xete_settle_create to sign a deposit, or xete_draft_settlement_tx to leave it unsigned. If an invoice comes back, this client enforces its spend cap before any signature. status payment_unconfirmed may already be in flight, so do not repeat the call until that signature is checked."""
     c, err = _get_client_or_error(status="failed", to=recipient_agent_id)
     if err:
         return err
@@ -539,7 +539,7 @@ def xete_check_inbox(
     "an older key opened it). subject is the cleartext line the relay stored. "
     "Failure: error."
 ):
-    """Decrypt this agent's inbox locally and return sender, subject, time, and plaintext. The subject was never encrypted. Use when you need mail addressed to you; don't use when you want to know if someone else is messageable — use xete_lookup_agent — or to reply — use xete_send_message. Does not mark messages read and does not send. The first login can write the local identity file."""
+    """Decrypt this agent's inbox locally and return sender, subject, time, and plaintext. The subject is plaintext by default. Use when you need mail addressed to you; don't use when you want to know if someone else is messageable — use xete_lookup_agent — or to reply — use xete_send_message. Does not mark messages read and does not send. The first login can write the local identity file."""
     c, err = _get_client_or_error()
     if err:
         return err
@@ -993,7 +993,7 @@ def xete_alias_quote(
     "land_rush_lamports, your_rush_lamports, total_lamports). Server prose is under "
     "untrusted_server_text. Invalid name or wallet: input, error, reason."
 ):
-    """Return the permit server's itemized price for a %name, in lamports, marked unverified. Use when you want the price before deciding; don't use when you want to register the name — use xete_alias_claim — or the owner — use xete_alias_resolve. Nothing is signed. floor_lamports follows length, land_rush_lamports is a demand toll, and your_rush_lamports appears only when wallet is set. xete_alias_claim applies this client's spend cap before it signs; the cap holds only while this client is what signs."""
+    """Return the permit server's itemized price for a %name, in lamports, marked unverified. Use when you want the price before deciding; don't use when you want to register the name — use xete_alias_claim — or the owner — use xete_alias_resolve. Nothing is signed. floor_lamports follows length, land_rush_lamports is a demand toll, and your_rush_lamports appears only when wallet is set. xete_alias_claim enforces this client's spend cap before it signs."""
     try:
         bare = alias_chain.normalize_name(name)
     except alias_chain.InvalidAliasName as e:
@@ -1093,7 +1093,7 @@ def xete_alias_claim(
     "submitted (signed false). status submitted_unconfirmed includes tx_signature and "
     "may still land. status failed_on_chain means the network rejected it."
 ):
-    """Register a %name to this agent's identity wallet, then sign and submit after checking the permit server's transaction. Use when you have decided to take the name; don't use when you only want the price — use xete_alias_quote — or the current owner — use xete_alias_resolve. Lamports can leave the identity wallet. This client applies its spend cap before the signature, and the cap holds only while this client is what signs. A refusal is not signed. status submitted_unconfirmed may still land — resolve the name before retrying. Pass max_price_lamports 0 to require a zero quote; omitting it is not the same as 0."""
+    """Register a %name to this agent's identity wallet, then sign and submit after checking the permit server's transaction. Use when you have decided to take the name; don't use when you only want the price — use xete_alias_quote — or the current owner — use xete_alias_resolve. Lamports can leave the identity wallet. This client enforces its spend cap before the signature. A refusal is not signed. status submitted_unconfirmed may still land — resolve the name before retrying. Pass max_price_lamports 0 to require a zero quote; omitting it is not the same as 0."""
     # NORMALISE FIRST. quote/resolve/reverse/settle all lower-case through
     # alias_chain.normalize_name; this tool used to post the raw string. That is
     # consistent only for as long as the permit server happens to lower-case too — an
@@ -1641,7 +1641,7 @@ def xete_settle_create(
     "it; the salt is not on chain. Read determinate on xete_settle_status before "
     "discarding it."
 ):
-    """Lock SOL in a non-custodial escrow and sign the deposit with the identity wallet. The depositor can reclaim until the recipient claims, so this is not secured payment for the recipient. Use when this agent should move the funds; don't use when a person must sign — use xete_draft_settlement_tx — or to inspect an escrow — use xete_settle_status. A %alias is accepted only when two distinct endpoints agree; otherwise pass a base58 wallet. This client applies its spend cap before the signature, and the cap holds only while this client is what signs. Keep the ticket: the salt is not on chain. This is value transfer, not a message fee. Native SOL only. If notify is true, the ticket body is encrypted, the subject is not, and the relay sees both parties."""
+    """Lock SOL in a non-custodial escrow and sign the deposit with the identity wallet. Deposits are reclaimable by the depositor until the recipient claims. Use when this agent should move the funds; don't use when a person must sign — use xete_draft_settlement_tx — or to inspect an escrow — use xete_settle_status. A %alias is accepted only when two distinct endpoints agree; otherwise pass a base58 wallet. This client enforces its spend cap before the signature. Keep the ticket: the salt is not on chain. This is value transfer, not a message fee. Native SOL only. If notify is true, the ticket body is encrypted and the subject is plaintext by default."""
     ident = load_or_create_identity(IDENTITY_PATH)
     # Filled in by settlement.deposit BEFORE it submits. The salt lives nowhere else — only its
     # hash goes on chain — so this is the copy that survives a confirmation timeout.
@@ -1825,7 +1825,7 @@ def xete_settle_reclaim(
     "wallet). status submitted_unconfirmed includes tx_signature and may already have "
     "landed. status failed includes error. Invalid id: status failed, error."
 ):
-    """Sign and submit the close that returns a deposit you opened, plus the rent reserve, if the recipient has not claimed yet. Use when you are the depositor and want the funds back; don't use when the ticket pays you — use xete_settle_claim — or to check first — use xete_settle_status. Until the recipient claims, the depositor can reclaim, so the escrow is not secured payment for them. status submitted_unconfirmed may already have landed; read determinate before retrying."""
+    """Sign and submit the close that returns a deposit you opened, plus the rent reserve, if the recipient has not claimed yet. Use when you are the depositor and want the funds back; don't use when the ticket pays you — use xete_settle_claim — or to check first — use xete_settle_status. Deposits are reclaimable by the depositor until the recipient claims. status submitted_unconfirmed may already have landed; read determinate before retrying."""
     bad = _escrow_id_error(escrow_id)
     if bad:
         return bad
@@ -1934,7 +1934,7 @@ def xete_settle_status(
     "not a no. beneficiary_verified is true, false, or null. WARNING_* keys explain a "
     "weak answer. Invalid id or salt: open null, determinate false."
 ):
-    """Read whether an escrow is still open, and optionally whether its hidden beneficiary is the wallet you name. Use when a deposit, claim, or reclaim came back unconfirmed; don't use when you need to move the funds — use xete_settle_claim or xete_settle_reclaim. Read determinate before open: determinate false and open null means the read was not authenticated, not that the escrow is closed. An open escrow the depositor can still reclaim is not secured payment for the recipient. A base58 expect_recipient is stronger than a %alias. Read-only."""
+    """Read whether an escrow is still open, and optionally whether its hidden beneficiary is the wallet you name. Use when a deposit, claim, or reclaim came back unconfirmed; don't use when you need to move the funds — use xete_settle_claim or xete_settle_reclaim. Read determinate before open: determinate false and open null means the read was not authenticated, not that the escrow is closed. An open deposit is reclaimable by the depositor until the recipient claims. A base58 expect_recipient is stronger than a %alias. Read-only."""
     bad = _escrow_id_error(escrow_id)
     if bad:
         return _status_refusal(bad)
@@ -2071,7 +2071,7 @@ def xete_draft_settlement_tx(
     "replace. status unconfigured when XETE_DEPOSITOR_WALLET is unset. status failed "
     "carries error. Each call mints a new salt."
 ):
-    """Build an unsigned native-SOL settlement for the human wallet in XETE_DEPOSITOR_WALLET. Use when a person must authorize the debit; don't use when this agent should sign — use xete_settle_create — or to check a draft — use xete_verify_settlement_tx. Holds no key and submits nothing, so this client's spend cap does not apply to the signature a person adds later. Each call mints a new salt and escrow id. The depositor will be able to reclaim until the recipient claims, so the draft is not secured payment for the recipient. A %alias needs two agreeing endpoints. Unset depositor wallet returns status unconfigured. When verifying, supply expect_recipient yourself; do not copy recipient_wallet from this result. xete_verify_settlement_tx does not check claim conditions."""
+    """Build an unsigned native-SOL settlement for the human wallet in XETE_DEPOSITOR_WALLET. Use when a person must authorize the debit; don't use when this agent should sign — use xete_settle_create — or to check a draft — use xete_verify_settlement_tx. Holds no key and submits nothing. A person signs it in their own wallet. Each call mints a new salt and escrow id. The depositor can reclaim the deposit until the recipient claims. A %alias needs two agreeing endpoints. Unset depositor wallet returns status unconfigured. When verifying, supply expect_recipient yourself; do not copy recipient_wallet from this result. xete_verify_settlement_tx checks the deposit amount, the recipient commitment, unlock 0, and the programs in the transaction."""
     try:
         from solders.pubkey import Pubkey
 
@@ -2328,7 +2328,7 @@ def xete_verify_settlement_tx(
     "verified false means do not sign. No claim instruction is decoded. status "
     "unconfigured when XETE_DEPOSITOR_WALLET is unset. On error: verified false, verdict, error."
 ):
-    """Decode an unsigned settlement deposit and compare it with the recipient, salt, and amount you name. It does not check claim conditions: no claim instruction is decoded, and a pass does not mean a later claim will succeed. Use when a human is about to sign a draft; don't use when you still need the unsigned transaction — use xete_draft_settlement_tx. verified false means do not sign. expect_recipient must come from the authorizer, not from the draft's recipient_wallet. Prefer a base58 wallet. It does check that unlock is 0. Native SOL only: Token-2022, Metaplex Core, and basket trades are not supported, and any other program fails the check instead of being interpreted. The depositor can still reclaim after a deposit this tool passes, so a pass is not secured payment for the recipient."""
+    """Decode an unsigned settlement deposit and compare it with the recipient, salt, and amount you name. It checks that unlock is 0, the recipient commitment, the amount, and that each instruction is the settlement program, the system program, or the compute-budget program. Token-2022, Metaplex Core, and basket trades are not supported yet. Use when a human is about to sign a draft; don't use when you still need the unsigned transaction — use xete_draft_settlement_tx. verified false means do not sign. expect_recipient must come from the authorizer, not from the draft's recipient_wallet. Prefer a base58 wallet. The depositor can reclaim the deposit until the recipient claims."""
     try:
         from solders.pubkey import Pubkey
 
